@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog do Heitor - Treino, Dieta e Evolução</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            background-image: radial-gradient(rgba(92, 44, 22, 0.08) 1px, transparent 0);
+            background-size: 22px 22px;
+            color: #27272a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4, h5, h6, .navbar-brand {
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #5c2c16;
+        }
+
+        
+        .barra-topo {
+            background-color: #ffffff !important;
+            border-bottom: 3px solid #5c2c16;
+        }
+
+        .marca-grafite {
+            color: #5c2c16 !important;
+        }
+
+        .marca-grafite span {
+            color: #9a4a24;
+        }
+
+        .nav-link {
+            color: #3f3f46 !important;
+        }
+
+        .nav-link:hover, .nav-link:focus {
+            color: #5c2c16 !important;
+        }
+
+        .nav-link.active {
+            color: #5c2c16 !important;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+
+        
+        .cartao-muro {
+            background-color: #ffffff;
+            border: 2px solid #5c2c16;
+            border-radius: 6px;
+            box-shadow: 4px 4px 0px #5c2c16;
+            color: #27272a;
+        }
+
+        .cartao-muro .card-header {
+            background-color: #fdf8f5;
+            border-bottom: 2px solid #5c2c16;
+            color: #5c2c16;
+            font-weight: 700;
+        }
+
+      
+        .tag-treino {
+            background-color: rgba(92, 44, 22, 0.12);
+            color: #5c2c16;
+            border: 1px solid #5c2c16;
+            font-weight: 600;
+        }
+
+        .tag-dieta {
+            background-color: rgba(154, 74, 36, 0.14);
+            color: #7c3f1d;
+            border: 1px solid #9a4a24;
+            font-weight: 600;
+        }
+
+        .tag-rotina {
+            background-color: rgba(124, 63, 29, 0.12);
+            color: #5c2c16;
+            border: 1px solid #7c3f1d;
+            font-weight: 600;
+        }
+
+      
+        .btn-spray {
+            background-color: #5c2c16;
+            color: #ffffff;
+            border: 2px solid #5c2c16;
+            box-shadow: 3px 3px 0px rgba(92, 44, 22, 0.35);
+            font-weight: 700;
+        }
+
+        .btn-spray:hover, .btn-spray:focus {
+            background-color: #7c3f1d;
+            color: #ffffff;
+            border-color: #7c3f1d;
+        }
+
+        .btn-ciano {
+            background-color: #7c3f1d;
+            color: #ffffff;
+            border: 2px solid #5c2c16;
+            box-shadow: 3px 3px 0px rgba(92, 44, 22, 0.35);
+            font-weight: 700;
+        }
+
+        .btn-ciano:hover, .btn-ciano:focus {
+            background-color: #5c2c16;
+            color: #ffffff;
+            border-color: #5c2c16;
+        }
+
+        
+        .grupo-lista-muro .list-group-item {
+            background-color: #ffffff;
+            color: #27272a;
+            border: 1px solid #e4e4e7;
+        }
+
+        .grupo-lista-muro .list-group-item-action:hover,
+        .grupo-lista-muro .list-group-item-action:focus {
+            background-color: #fdf8f5;
+            color: #5c2c16;
+        }
+
+        .grupo-lista-muro .list-group-item.ativo-filtro {
+            background-color: rgba(92, 44, 22, 0.12);
+            color: #5c2c16;
+            border-color: #5c2c16;
+            font-weight: 700;
+        }
+
+        
+        .form-control, .form-select {
+            background-color: #ffffff;
+            border: 1px solid #a1a1aa;
+            color: #27272a;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: #ffffff;
+            border-color: #5c2c16;
+            color: #18181b;
+            box-shadow: 0 0 0 0.2rem rgba(92, 44, 22, 0.18);
+        }
+
+        .form-control::placeholder {
+            color: #71717a;
+        }
+
+        
+        .marco-tempo {
+            border-left: 3px solid #7c3f1d;
+            padding-left: 14px;
+            margin-bottom: 16px;
+        }
+
+        .marco-tempo:last-child {
+            margin-bottom: 0;
+        }
+
+        
+        .faixa-item {
+            background-color: #fdf8f5;
+            border: 1px solid #e7d8cf;
+            border-left: 4px solid #5c2c16;
+            border-radius: 5px;
+        }
+
+        
+        .foto-moldura {
+            background-color: #ffffff;
+            border: 2px solid #5c2c16;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .foto-moldura img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        
+        .link-rede {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            background-color: #ffffff;
+            border: 1px solid #d4d4d8;
+            border-radius: 5px;
+            color: #27272a;
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .link-rede:hover {
+            border-color: #5c2c16;
+            background-color: #fdf8f5;
+            color: #5c2c16;
+        }
+
+        .avatar-iniciais {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background-color: #5c2c16;
+            color: #ffffff;
+            border: 2px solid #3f1d0e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .texto-artigo p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            color: #27272a;
+        }
+
+        footer {
+            background-color: #ffffff;
+            border-top: 2px solid #5c2c16;
+            color: #52525b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de navegacao Bootstrap 5 -->
+    <nav class="navbar navbar-expand-lg navbar-light barra-topo sticky-top">
+        <div class="container">
+            <a class="navbar-brand marca-grafite" href="#" onclick="irParaSecao('inicio'); return false;">
+                HEITOR<span>.FIT</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Alternar navegação">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="nav-inicio" href="#" onclick="irParaSecao('inicio'); return false;">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="nav-historia" href="#" onclick="irParaSecao('historia'); return false;">História</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="nav-musicas" href="#" onclick="irParaSecao('musicas'); return false;">Playlist</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="nav-fotos" href="#" onclick="irParaSecao('fotos'); return false;">Fotos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="nav-novo" href="#" onclick="irParaSecao('novo'); return false;">Novo Post</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Layout de duas colunas (col-lg-8 e col-lg-4) -->
+    <main class="container my-4 flex-grow-1">
+        <div class="row g-4">
+
+            <!-- Coluna principal (8 colunas) -->
+            <div class="col-lg-8">
+
+                <!-- 1. INICIO: Feed de posts e filtro -->
+                <section id="view-inicio">
+                    <div id="aviso-filtro" class="alert alert-light border d-none justify-content-between align-items-center mb-3" style="border-color: #5c2c16 !important;" role="alert">
+                        <span>Filtrando por: <strong id="nome-filtro-ativo" style="color: #5c2c16;"></strong></span>
+                        <button type="button" class="btn btn-sm btn-outline-dark" onclick="aplicarFiltro('Todos')">Mostrar tudo</button>
+                    </div>
+
+                    <div id="feed-posts" class="d-flex flex-column gap-4"></div>
+                </section>
+
+                <!-- 1B. LEITURA COMPLETA DO ARTIGO -->
+                <section id="view-leitura" class="d-none">
+                    <article class="card cartao-muro">
+                        <div class="card-body p-4">
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                <span id="artigo-badge" class="badge"></span>
+                                <small class="text-muted" id="artigo-meta"></small>
+                            </div>
+                            <h1 class="h3 mb-3" id="artigo-titulo"></h1>
+                            <div id="artigo-corpo" class="texto-artigo"></div>
+                            <hr class="my-4">
+                            <button type="button" class="btn btn-outline-dark btn-sm" onclick="irParaSecao('inicio')">&larr; Voltar aos posts</button>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- 2. HISTORIA DO CRIADOR -->
+                <section id="view-historia" class="d-none">
+                    <div class="card cartao-muro">
+                        <div class="card-header">Minha Trajetória na Academia</div>
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center gap-3 pb-3 mb-4 border-bottom">
+                                <div class="avatar-iniciais">HB</div>
+                                <div>
+                                    <h2 class="h4 mb-1">Heitor Bezerra</h2>
+                                    <div class="small text-muted">Musculação &bull; Treino de Força &bull; Diário de Evolução</div>
+                                </div>
+                            </div>
+
+                            <p class="mb-4">
+                                Criei este espaço para registrar minhas divisões de treino, anotações sobre alimentação, progressão de carga e a playlist que me acompanha nas séries mais pesadas. O objetivo é manter a constância e acompanhar cada etapa da evolução.
+                            </p>
+
+                            <h3 class="h5 mb-3">Linha do tempo</h3>
+                            <div class="mb-4">
+                                <div class="marco-tempo">
+                                    <div class="fw-bold" style="color: #5c2c16;">2023 &mdash; Primeiros passos na musculação</div>
+                                    <p class="small mb-0 text-dark">Comecei focado em aprender a execução correta dos exercícios básicos e criar o hábito de ir treinar pelo menos quatro vezes na semana.</p>
+                                </div>
+                                <div class="marco-tempo">
+                                    <div class="fw-bold" style="color: #5c2c16;">2024 &mdash; Ajuste de dieta e divisão de treino</div>
+                                    <p class="small mb-0 text-dark">Passei a controlar melhor proteínas, hidratação e descanso, organizando uma divisão ABCDE com foco em progressão de carga.</p>
+                                </div>
+                                <div class="marco-tempo">
+                                    <div class="fw-bold" style="color: #5c2c16;">2026 &mdash; Diário de treinos e constância</div>
+                                    <p class="small mb-0 text-dark">Montei este blog para guardar fichas, receitas práticas do dia a dia e registros de evolução física.</p>
+                                </div>
+                            </div>
+
+                            <h3 class="h5 mb-2">Foco atual</h3>
+                            <p class="small text-muted mb-0">
+                                Hipertrofia, progressão de carga nos compostos (supino, agachamento e levantamento terra), cardio moderado e disciplina na alimentação.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. PLAYLIST DE TREINO -->
+                <section id="view-musicas" class="d-none">
+                    <div class="card cartao-muro">
+                        <div class="card-header">Playlist de Treino</div>
+                        <div class="card-body p-4">
+                            <p class="small text-muted mb-3">
+                                Sons que não faltam no fone na hora de puxar ferro ou fazer cardio. Você também pode adicionar novas faixas aqui embaixo.
+                            </p>
+
+                            <div id="lista-musicas" class="d-flex flex-column gap-2 mb-4"></div>
+
+                            <hr class="my-4">
+                            <h3 class="h5 mb-3">Adicionar música de treino</h3>
+                            <form id="form-musica" novalidate>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="input-musica-titulo" class="form-label small">Nome da música</label>
+                                        <input type="text" class="form-control" id="input-musica-titulo" placeholder="Ex: Till I Collapse" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="input-musica-artista" class="form-label small">Artista / Banda</label>
+                                        <input type="text" class="form-control" id="input-musica-artista" placeholder="Ex: Eminem" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="input-musica-nota" class="form-label small">Momento do treino (opcional)</label>
+                                        <input type="text" class="form-control" id="input-musica-nota" placeholder="Ex: Boa para última série pesada de perna">
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-ciano btn-sm px-3">Salvar na playlist</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. FOTOS -->
+                <section id="view-fotos" class="d-none">
+                    <div class="card cartao-muro">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span>Fotos e Evolução</span>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="restaurarFotosPadrao()">Restaurar iniciais</button>
+                        </div>
+                        <div class="card-body p-4">
+                            <p class="small text-muted mb-3">
+                                Registros de treino, equipamentos, refeições e evolução. Adicione novas fotos pelo arquivo do dispositivo ou por link e apague quando quiser.
+                            </p>
+
+                            <div class="row g-3 mb-4" id="galeria-fotos"></div>
+
+                            <hr class="my-4">
+                            <h3 class="h5 mb-3">Adicionar foto</h3>
+
+                            <div id="alerta-foto" class="alert alert-danger py-2 small d-none" role="alert">
+                                Selecione uma imagem do dispositivo ou informe o link (URL) da foto junto com uma legenda.
+                            </div>
+
+                            <form id="form-foto" novalidate>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="input-foto-arquivo" class="form-label small">Escolher arquivo de imagem</label>
+                                        <input type="file" class="form-control" id="input-foto-arquivo" accept="image/*">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="input-foto-url" class="form-label small">Ou colar URL da foto</label>
+                                        <input type="url" class="form-control" id="input-foto-url" placeholder="https://exemplo.com/treino.jpg">
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="input-foto-legenda" class="form-label small">Legenda da foto</label>
+                                        <input type="text" class="form-control" id="input-foto-legenda" placeholder="Ex: Treino de costas e bíceps concluído" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-ciano btn-sm px-3">Adicionar à galeria</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. NOVO POST -->
+                <section id="view-novo" class="d-none">
+                    <div class="card cartao-muro">
+                        <div class="card-header">Novo Registro de Treino ou Dieta</div>
+                        <div class="card-body p-4">
+                            <div id="alerta-post" class="alert alert-danger py-2 small d-none" role="alert">
+                                Preencha o título, o resumo e o texto do post antes de publicar.
+                            </div>
+
+                            <form id="form-novo-post" novalidate>
+                                <div class="mb-3">
+                                    <label for="post-titulo" class="form-label small">Título</label>
+                                    <input type="text" class="form-control" id="post-titulo" placeholder="Ex: Divisão de treino de peito e tríceps">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="post-categoria" class="form-label small">Categoria</label>
+                                    <select class="form-select" id="post-categoria">
+                                        <option value="Treino">Treino</option>
+                                        <option value="Dieta">Dieta</option>
+                                        <option value="Rotina">Rotina</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="post-resumo" class="form-label small">Resumo curto</label>
+                                    <input type="text" class="form-control" id="post-resumo" placeholder="Uma frase curta sobre o assunto">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="post-conteudo" class="form-label small">Texto completo</label>
+                                    <textarea class="form-control" id="post-conteudo" rows="6" placeholder="Descreva seu treino, séries, cargas ou refeição..."></textarea>
+                                </div>
+
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-spray">Publicar post</button>
+                                    <button type="button" class="btn btn-outline-dark" onclick="irParaSecao('inicio')">Cancelar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Barra lateral direita (4 colunas) -->
+            <aside class="col-lg-4">
+                <div class="d-flex flex-column gap-4">
+
+                    <!-- Card do autor -->
+                    <div class="card cartao-muro">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-3 mb-2">
+                                <div class="avatar-iniciais" style="width: 46px; height: 46px; font-size: 0.95rem;">HB</div>
+                                <div>
+                                    <h2 class="h6 mb-0">Heitor Bezerra</h2>
+                                    <small class="text-muted">Musculação &bull; Foco e Constância</small>
+                                </div>
+                            </div>
+                            <p class="small mb-3">
+                                Compartilho minha rotina de treinos, ajustes na dieta, playlists de academia e registros de evolução.
+                            </p>
+                            <button type="button" class="btn btn-outline-dark btn-sm w-100" onclick="irParaSecao('historia')">
+                                Minha trajetória
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Navegacao rapida e filtro de categorias (list-group) -->
+                    <div class="card cartao-muro">
+                        <div class="card-header">Categorias e Atalhos</div>
+                        <div class="list-group list-group-flush grupo-lista-muro">
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center ativo-filtro" data-filtro="Todos" onclick="aplicarFiltro('Todos'); return false;">
+                                Todos os posts
+                                <span class="badge" style="background-color: #5c2c16;" id="badge-todos">0</span>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-filtro="Treino" onclick="aplicarFiltro('Treino'); return false;">
+                                Treino
+                                <span class="badge bg-secondary" id="badge-Treino">0</span>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-filtro="Dieta" onclick="aplicarFiltro('Dieta'); return false;">
+                                Dieta
+                                <span class="badge bg-secondary" id="badge-Dieta">0</span>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-filtro="Rotina" onclick="aplicarFiltro('Rotina'); return false;">
+                                Rotina
+                                <span class="badge bg-secondary" id="badge-Rotina">0</span>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action fw-semibold" style="color: #7c3f1d;" onclick="irParaSecao('musicas'); return false;">
+                                Playlist de treino &rarr;
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action fw-semibold" style="color: #5c2c16;" onclick="irParaSecao('fotos'); return false;">
+                                Galeria de fotos &rarr;
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Card Redes Sociais -->
+                    <div class="card cartao-muro">
+                        <div class="card-header">Redes Sociais</div>
+                        <div class="card-body d-flex flex-column gap-2">
+                            <a href="https://www.instagram.com/glsvalt_9?dmpr=aDd5czJld2ExeGFo" target="_blank" rel="noopener noreferrer" class="link-rede">
+                                <span>Instagram</span>
+                                <small class="text-muted">@heitorbezerra.fit</small>
+                            </a>
+                            <a href="https://github.com/gls387748valt" target="_blank" rel="noopener noreferrer" class="link-rede">
+                                <span>GitHub</span>
+                                <small class="text-muted">github.com/gls387748valt</small>
+                            </a>
+                            <a href="https://youtube.com/@gabriel-1387?si=u2NJSEYHAWPCyer8" target="_blank" rel="noopener noreferrer" class="link-rede">
+                                <span>YouTube</span>
+                                <small class="text-muted">Heitor Bezerra</small>
+                            </a>
+                            <a href="https://open.spotify.com/user/31t3n663a3bbk3w2re2wcqhby64m?si=hSfAzzleQlWfSQryqkZjCA&utm_source=copy-link" target="_blank" rel="noopener noreferrer" class="link-rede">
+                                <span>Spotify</span>
+                                <small class="text-muted">Playlist de Treino</small>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Rodape -->
+    <footer class="py-3 mt-auto">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small">
+            <span>HEITOR.FIT &mdash; Diário de Treino de Heitor Bezerra</span>
+            <span>Feito com HTML, CSS, JavaScript e Bootstrap 5</span>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        
+        const POSTS_INICIAIS = [
+            {
+                id: 1,
+                titulo: "Como organizei minha divisão de treino semanal",
+                categoria: "Treino",
+                data: "25/11/2026",
+                resumo: "Estruturando os dias de empurrar, puxar e pernas para dar tempo de recuperação muscular sem perder intensidade.",
+                conteudo: "Depois de testar diferentes divisões na academia, percebi que organizar a semana entre treino de superiores (peito, ombro e tríceps), costas e bíceps, e um dia completo para pernas trouxe muito mais rendimento.\n\nO segredo não é encher a ficha de exercícios, mas manter 3 a 4 movimentos principais por grupo muscular, controlando a fase excêntrica e anotando as cargas para tentar progredir aos poucos toda semana."
+            },
+            {
+                id: 2,
+                titulo: "O que como no pré e pós-treino sem complicação",
+                categoria: "Dieta",
+                data: "19/11/2026",
+                resumo: "Refeições simples com carboidrato e proteína que ajudam a manter energia durante o treino e facilitam a rotina.",
+                conteudo: "Manter a dieta não precisa depender de receitas caras ou difíceis de preparar.\n\nAntes de treinar, priorizo carboidratos de fácil digestão como banana com aveia ou pão com ovos para ter disposição nas séries pesadas. No pós-treino, o básico bem feito — arroz, feijão, frango ou carne magra e legumes — resolve a recuperação sem segredo."
+            },
+            {
+                id: 3,
+                titulo: "Sono, hidratação e descanso ativo entre treinos",
+                categoria: "Rotina",
+                data: "12/11/2026",
+                resumo: "Por que dormir bem e beber água suficiente fazem tanta diferença quanto a carga na barra.",
+                conteudo: "Muita gente foca só na hora em que está dentro da academia e esquece que o músculo se recupera fora dela.\n\nDesde que passei a levar uma garrafa de água para todos os lugares e manter horário regular para dormir, a fadiga diminuiu bastante e a disposição nos treinos de manhã melhorou muito."
+            }
+        ];
+
+   
+        const MUSICAS_INICIAIS = [
+            {
+                titulo: "Till I Collapse",
+                artista: "Eminem",
+                nota: "Clássica para série máxima de supino ou agachamento"
+            },
+            {
+                titulo: "Can't Hold Us",
+                artista: "Macklemore & Ryan Lewis",
+                nota: "Boa para manter o ritmo no cardio"
+            },
+            {
+                titulo: "A Vida é Desafio",
+                artista: "Racionais MC's",
+                nota: "Foco total do início ao fim do treino"
+            },
+            {
+                titulo: "Numb / Encore",
+                artista: "Jay-Z & Linkin Park",
+                nota: "Energia alta nos dias de treino de perna"
+            }
+        ];
+
+        
+        const FOTOS_INICIAIS = [
+            {
+                id: 1,
+                src: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80",
+                legenda: "Área de pesos livres no treino da manhã",
+                data: "22/11/2026",
+                fallbackLabel: "Área de Pesos Livres"
+            },
+            {
+                id: 2,
+                src: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80",
+                legenda: "Preparação para séries de força",
+                data: "16/11/2026",
+                fallbackLabel: "Treino de Força"
+            },
+            {
+                id: 3,
+                src: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80",
+                legenda: "Halteres e foco na execução",
+                data: "09/11/2026",
+                fallbackLabel: "Halteres e Execução"
+            },
+            {
+                id: 4,
+                src: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
+                legenda: "Refeição pós-treino equilibrada",
+                data: "02/11/2026",
+                fallbackLabel: "Refeição Pós-Treino"
+            }
+        ];
+
+        let posts = carregarEstado("heitor_fit_posts_v1", POSTS_INICIAIS);
+        let musicas = carregarEstado("heitor_fit_musicas_v1", MUSICAS_INICIAIS);
+        let fotos = carregarEstado("heitor_fit_fotos_v1", FOTOS_INICIAIS, true);
+        let filtroAtual = "Todos";
+
+        function carregarEstado(chave, padrao, permitirVazio = false) {
+            try {
+                const salvo = localStorage.getItem(chave);
+                if (salvo) {
+                    const parsed = JSON.parse(salvo);
+                    if (Array.isArray(parsed) && (permitirVazio || parsed.length > 0)) return parsed;
+                }
+            } catch (e) {
+                
+            }
+            return padrao.slice();
+        }
+
+        function salvarEstado(chave, valor) {
+            try {
+                localStorage.setItem(chave, JSON.stringify(valor));
+            } catch (e) {
+                alert("Não foi possível salvar no navegador (limite de armazenamento atingido). Tente uma imagem menor.");
+            }
+        }
+
+        function escaparHTML(texto) {
+            const div = document.createElement("div");
+            div.textContent = texto || "";
+            return div.innerHTML;
+        }
+
+        function dataHojeFormatada() {
+            const agora = new Date();
+            const dia = String(agora.getDate()).padStart(2, "0");
+            const mes = String(agora.getMonth() + 1).padStart(2, "0");
+            const ano = agora.getFullYear();
+            return dia + "/" + mes + "/" + ano;
+        }
+
+        function classeCategoria(categoria) {
+            if (categoria === "Treino") return "tag-treino";
+            if (categoria === "Dieta") return "tag-dieta";
+            return "tag-rotina";
+        }
+
+        function atualizarBadgesContagem() {
+            document.getElementById("badge-todos").textContent = posts.length;
+            ["Treino", "Dieta", "Rotina"].forEach(function(cat) {
+                const total = posts.filter(function(p) { return p.categoria === cat; }).length;
+                const el = document.getElementById("badge-" + cat);
+                if (el) el.textContent = total;
+            });
+        }
+
+        function renderizarFeed() {
+            const feed = document.getElementById("feed-posts");
+            const lista = filtroAtual === "Todos"
+                ? posts
+                : posts.filter(function(p) { return p.categoria === filtroAtual; });
+
+            if (lista.length === 0) {
+                feed.innerHTML = `
+                    <div class="card cartao-muro">
+                        <div class="card-body p-4 text-center">
+                            <p class="mb-3">Ainda não há posts nessa categoria.</p>
+                            <button type="button" class="btn btn-spray btn-sm" onclick="aplicarFiltro('Todos')">Ver todos os posts</button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            feed.innerHTML = lista.map(function(post) {
+                return `
+                    <article class="card cartao-muro">
+                        <div class="card-body p-4">
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                <span class="badge ${classeCategoria(post.categoria)}">${escaparHTML(post.categoria)}</span>
+                                <small class="text-muted">${escaparHTML(post.data)}</small>
+                            </div>
+                            <h2 class="h4 mb-2">${escaparHTML(post.titulo)}</h2>
+                            <p class="text-dark mb-3">${escaparHTML(post.resumo)}</p>
+                            <button type="button" class="btn btn-spray btn-sm" onclick="abrirArtigo(${post.id})">Ler texto completo</button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function abrirArtigo(id) {
+            const post = posts.find(function(p) { return p.id === id; });
+            if (!post) return;
+
+            document.getElementById("artigo-badge").className = "badge " + classeCategoria(post.categoria);
+            document.getElementById("artigo-badge").textContent = post.categoria;
+            document.getElementById("artigo-meta").textContent = "Publicado em " + post.data + " por Heitor Bezerra";
+            document.getElementById("artigo-titulo").textContent = post.titulo;
+
+            const corpo = document.getElementById("artigo-corpo");
+            corpo.innerHTML = post.conteudo
+                .split("\n")
+                .map(function(linha) { return linha.trim(); })
+                .filter(function(linha) { return linha.length > 0; })
+                .map(function(linha) { return "<p>" + escaparHTML(linha) + "</p>"; })
+                .join("");
+
+            esconderTodasViews();
+            document.getElementById("view-leitura").classList.remove("d-none");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function aplicarFiltro(categoria) {
+            filtroAtual = categoria;
+
+            document.querySelectorAll(".grupo-lista-muro [data-filtro]").forEach(function(item) {
+                if (item.getAttribute("data-filtro") === categoria) {
+                    item.classList.add("ativo-filtro");
+                } else {
+                    item.classList.remove("ativo-filtro");
+                }
+            });
+
+            const aviso = document.getElementById("aviso-filtro");
+            if (categoria === "Todos") {
+                aviso.classList.add("d-none");
+                aviso.classList.remove("d-flex");
+            } else {
+                document.getElementById("nome-filtro-ativo").textContent = categoria;
+                aviso.classList.remove("d-none");
+                aviso.classList.add("d-flex");
+            }
+
+            irParaSecao("inicio");
+            renderizarFeed();
+        }
+
+        function renderizarMusicas() {
+            const container = document.getElementById("lista-musicas");
+            container.innerHTML = musicas.map(function(m) {
+                return `
+                    <div class="faixa-item p-3">
+                        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+                            <strong style="color: #5c2c16;">${escaparHTML(m.titulo)}</strong>
+                            <span class="small fw-semibold" style="color: #7c3f1d;">${escaparHTML(m.artista)}</span>
+                        </div>
+                        ${m.nota ? `<div class="small text-muted mt-1">${escaparHTML(m.nota)}</div>` : ""}
+                    </div>
+                `;
+            }).join("");
+        }
+
+      
+        function criarFallbackSVG(rotulo) {
+            const textoLimpo = (rotulo || "Foto").replace(/[<>&"]/g, "");
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+                <rect width="600" height="400" fill="#fdf8f5"/>
+                <rect x="18" y="18" width="564" height="364" fill="none" stroke="#5c2c16" stroke-width="2" stroke-dasharray="8 6"/>
+                <text x="300" y="190" text-anchor="middle" fill="#5c2c16" font-family="sans-serif" font-size="22" font-weight="bold">${textoLimpo}</text>
+                <text x="300" y="224" text-anchor="middle" fill="#71717a" font-family="sans-serif" font-size="14">Imagem indisponível no momento</text>
+            </svg>`;
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        function renderizarFotos() {
+            const galeria = document.getElementById("galeria-fotos");
+
+            if (fotos.length === 0) {
+                galeria.innerHTML = `
+                    <div class="col-12">
+                        <div class="p-4 text-center border rounded" style="background-color: #fdf8f5; border-color: #5c2c16 !important;">
+                            <p class="small text-muted mb-0">Nenhuma foto na galeria. Use o formulário abaixo para adicionar.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            galeria.innerHTML = fotos.map(function(foto, idx) {
+                return `
+                    <div class="col-md-6">
+                        <div class="foto-moldura h-100 d-flex flex-column">
+                            <img id="img-foto-${idx}" src="${escaparHTML(foto.src)}" alt="${escaparHTML(foto.legenda)}">
+                            <div class="p-3 mt-auto d-flex justify-content-between align-items-start gap-2">
+                                <div>
+                                    <div class="fw-bold small" style="color: #5c2c16;">${escaparHTML(foto.legenda)}</div>
+                                    <div class="text-muted" style="font-size: 0.78rem;">${escaparHTML(foto.data)}</div>
+                                </div>
+                                <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2" onclick="apagarFoto(${foto.id})" title="Apagar foto">
+                                    Apagar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            
+            fotos.forEach(function(foto, idx) {
+                const img = document.getElementById("img-foto-" + idx);
+                if (img) {
+                    img.onerror = function() {
+                        img.onerror = null;
+                        img.src = criarFallbackSVG(foto.fallbackLabel || foto.legenda);
+                    };
+                }
+            });
+        }
+
+        function apagarFoto(id) {
+            fotos = fotos.filter(function(f) { return f.id !== id; });
+            salvarEstado("heitor_fit_fotos_v1", fotos);
+            renderizarFotos();
+        }
+
+        function restaurarFotosPadrao() {
+            fotos = FOTOS_INICIAIS.slice();
+            salvarEstado("heitor_fit_fotos_v1", fotos);
+            renderizarFotos();
+        }
+
+        
+        function lerEComprimirImagem(arquivo, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const maxLargura = 900;
+                    let largura = img.width;
+                    let altura = img.height;
+
+                    if (largura > maxLargura) {
+                        altura = Math.round((altura * maxLargura) / largura);
+                        largura = maxLargura;
+                    }
+
+                    const canvas = document.createElement("canvas");
+                    canvas.width = largura;
+                    canvas.height = altura;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, largura, altura);
+
+                    callback(canvas.toDataURL("image/jpeg", 0.8));
+                };
+                img.onerror = function() {
+                    callback(e.target.result);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(arquivo);
+        }
+
+        function esconderTodasViews() {
+            ["inicio", "leitura", "historia", "musicas", "fotos", "novo"].forEach(function(nome) {
+                const secao = document.getElementById("view-" + nome);
+                if (secao) secao.classList.add("d-none");
+            });
+        }
+
+        function irParaSecao(nome) {
+            esconderTodasViews();
+
+            const alvo = document.getElementById("view-" + nome);
+            if (alvo) alvo.classList.remove("d-none");
+
+            document.querySelectorAll("#menuPrincipal .nav-link").forEach(function(link) {
+                link.classList.remove("active");
+            });
+
+            const linkAtivo = document.getElementById("nav-" + nome);
+            if (linkAtivo) linkAtivo.classList.add("active");
+
+            if (nome === "novo") {
+                document.getElementById("alerta-post").classList.add("d-none");
+            }
+            if (nome === "fotos") {
+                document.getElementById("alerta-foto").classList.add("d-none");
+            }
+
+            
+            const menuEl = document.getElementById("menuPrincipal");
+            if (menuEl && menuEl.classList.contains("show") && window.bootstrap) {
+                const instancia = bootstrap.Collapse.getInstance(menuEl);
+                if (instancia) instancia.hide();
+            }
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+      
+        document.getElementById("form-novo-post").addEventListener("submit", function(evento) {
+            evento.preventDefault();
+
+            const titulo = document.getElementById("post-titulo").value.trim();
+            const categoria = document.getElementById("post-categoria").value;
+            const resumo = document.getElementById("post-resumo").value.trim();
+            const conteudo = document.getElementById("post-conteudo").value.trim();
+            const alerta = document.getElementById("alerta-post");
+
+            if (!titulo || !resumo || !conteudo) {
+                alerta.classList.remove("d-none");
+                return;
+            }
+
+            alerta.classList.add("d-none");
+
+            posts.unshift({
+                id: Date.now(),
+                titulo: titulo,
+                categoria: categoria,
+                data: dataHojeFormatada(),
+                resumo: resumo,
+                conteudo: conteudo
+            });
+
+            salvarEstado("heitor_fit_posts_v1", posts);
+            document.getElementById("form-novo-post").reset();
+            atualizarBadgesContagem();
+            aplicarFiltro("Todos");
+        });
+
+        // Adicionar nova musica
+        document.getElementById("form-musica").addEventListener("submit", function(evento) {
+            evento.preventDefault();
+
+            const tituloInput = document.getElementById("input-musica-titulo");
+            const artistaInput = document.getElementById("input-musica-artista");
+            const notaInput = document.getElementById("input-musica-nota");
+
+            const titulo = tituloInput.value.trim();
+            const artista = artistaInput.value.trim();
+            const nota = notaInput.value.trim();
+
+            if (!titulo || !artista) return;
+
+            musicas.unshift({
+                titulo: titulo,
+                artista: artista,
+                nota: nota
+            });
+
+            salvarEstado("heitor_fit_musicas_v1", musicas);
+            document.getElementById("form-musica").reset();
+            renderizarMusicas();
+        });
+
+        
+        document.getElementById("form-foto").addEventListener("submit", function(evento) {
+            evento.preventDefault();
+
+            const arquivoInput = document.getElementById("input-foto-arquivo");
+            const urlInput = document.getElementById("input-foto-url");
+            const legendaInput = document.getElementById("input-foto-legenda");
+            const alerta = document.getElementById("alerta-foto");
+
+            const arquivo = arquivoInput.files && arquivoInput.files[0];
+            const url = urlInput.value.trim();
+            const legenda = legendaInput.value.trim();
+
+            if ((!arquivo && !url) || !legenda) {
+                alerta.classList.remove("d-none");
+                return;
+            }
+
+            alerta.classList.add("d-none");
+
+            function finalizarCadastroFoto(srcFinal) {
+                fotos.unshift({
+                    id: Date.now(),
+                    src: srcFinal,
+                    legenda: legenda,
+                    data: dataHojeFormatada(),
+                    fallbackLabel: legenda
+                });
+
+                salvarEstado("heitor_fit_fotos_v1", fotos);
+                document.getElementById("form-foto").reset();
+                renderizarFotos();
+            }
+
+            if (arquivo) {
+                lerEComprimirImagem(arquivo, finalizarCadastroFoto);
+            } else {
+                finalizarCadastroFoto(url);
+            }
+        });
+
+        
+        atualizarBadgesContagem();
+        renderizarFeed();
+        renderizarMusicas();
+        renderizarFotos();
+    </script>
+</body>
+</html>
